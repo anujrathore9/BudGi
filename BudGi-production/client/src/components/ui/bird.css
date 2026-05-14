@@ -1,0 +1,570 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BudGi Bird Animation System — bird.css
+   Industry-grade mascot animation for the landing page hero section.
+   Matches the BudGi logo toucan: black body, white chest, orange beak.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Container ─────────────────────────────────────────────────────────────── */
+.bird-hero-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* overflow: visible so bird can fly outside hero bounds */
+  overflow: visible;
+  z-index: 2;
+}
+
+/* ── Main bird element ─────────────────────────────────────────────────────── */
+.budgi-bird {
+  position: absolute;
+  /* Resting position: slightly right of center, in the lower-middle hero area */
+  left: 50%;
+  top: 42%;
+  width: clamp(130px, 18vmin, 220px);
+  height: clamp(120px, 17vmin, 200px);
+  pointer-events: auto;
+  cursor: pointer;
+  /* Base transition covers position SNAPPING back, not flight (flight uses rAF) */
+  transition: filter 0.3s ease;
+  /* Isolate stacking context */
+  isolation: isolate;
+}
+
+/* SVG fills the container */
+.toucan-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  /* Subtle global drop-shadow for depth */
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.32))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+  transition: filter 0.25s ease;
+}
+
+/* ── Hover state ───────────────────────────────────────────────────────────── */
+.budgi-bird--hovered .toucan-svg {
+  filter: drop-shadow(0 12px 32px rgba(124, 106, 245, 0.35))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.budgi-bird--hovered {
+  animation: bird-hover-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bird-hover-bob {
+  0%,
+  100% {
+    transform: translate(calc(-50% + 0px), calc(-50% + 0px)) scale(1);
+  }
+  30% {
+    transform: translate(calc(-50% + 0px), calc(-50% - 8px)) scale(1.02);
+  }
+  60% {
+    transform: translate(calc(-50% + 2px), calc(-50% - 4px)) scale(1.01);
+  }
+}
+
+/* ── Idle gentle float ─────────────────────────────────────────────────────── */
+.budgi-bird--idle {
+  animation: bird-idle-float 4s ease-in-out infinite;
+}
+
+@keyframes bird-idle-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-50%, -50%) translateY(-7px) rotate(-1.5deg)
+      scale(1.01);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-11px) rotate(0deg) scale(1.02);
+  }
+  75% {
+    transform: translate(-50%, -50%) translateY(-6px) rotate(1.5deg) scale(1.01);
+  }
+}
+
+/* ── Anticipate: crouch before launch ─────────────────────────────────────── */
+.budgi-bird--anticipate {
+  animation: bird-anticipate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  cursor: default;
+}
+
+@keyframes bird-anticipate {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  40% {
+    transform: translate(-50%, calc(-50% + 10px)) scale(1.06, 0.92)
+      rotate(-3deg);
+    filter: drop-shadow(0 4px 12px rgba(124, 106, 245, 0.5));
+  }
+  70% {
+    transform: translate(-50%, calc(-50% + 6px)) scale(1.04, 0.95) rotate(-2deg);
+  }
+  100% {
+    transform: translate(-50%, calc(-50% + 8px)) scale(1.05, 0.93) rotate(-3deg);
+  }
+}
+
+/* ── Launch: explosive lift-off burst ─────────────────────────────────────── */
+.budgi-bird--launch {
+  animation: bird-launch 0.2s cubic-bezier(0.12, 0.9, 0.28, 1.1) forwards;
+  cursor: default;
+}
+
+@keyframes bird-launch {
+  0% {
+    transform: translate(-50%, calc(-50% + 8px)) scale(1.05, 0.93);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 30px)) scale(0.96, 1.08)
+      rotate(-10deg);
+    filter: drop-shadow(0 0 28px rgba(124, 106, 245, 0.8));
+  }
+  100% {
+    transform: translate(-50%, calc(-50% - 20px)) scale(1) rotate(-8deg);
+  }
+}
+
+/* ── Flying state: wings flap, bird faces direction of travel ─────────────── */
+.budgi-bird--flying {
+  /* Position driven by rAF — only filter/glow animated here */
+  animation: bird-fly-glow 0.5s ease-in-out infinite alternate;
+  cursor: default;
+}
+
+@keyframes bird-fly-glow {
+  from {
+    filter: drop-shadow(0 0 12px rgba(124, 106, 245, 0.4))
+      drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+  }
+  to {
+    filter: drop-shadow(0 0 22px rgba(168, 152, 255, 0.55))
+      drop-shadow(0 8px 28px rgba(0, 0, 0, 0.4));
+  }
+}
+
+/* ── Landing: settle back with bounce ─────────────────────────────────────── */
+.budgi-bird--landing {
+  animation: bird-land 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bird-land {
+  0% {
+    transform: translate(-50%, -50%) scale(1.08) rotate(-5deg);
+  }
+  35% {
+    transform: translate(-50%, calc(-50% + 12px)) scale(1.04, 0.9) rotate(2deg);
+  }
+  55% {
+    transform: translate(-50%, calc(-50% - 6px)) scale(0.98, 1.04) rotate(-1deg);
+  }
+  72% {
+    transform: translate(-50%, calc(-50% + 3px)) scale(1.01, 0.98)
+      rotate(0.5deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WING ANIMATIONS
+   Each wing gets its own timing and origin for realistic flapping.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Back wing (the large one behind the body) */
+.toucan-wing.back-wing {
+  transform-origin: 62% 82%; /* pivot = wing root at body */
+  transition: transform 0.3s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+
+/* Front wing (smaller, in front) */
+.toucan-wing.front-wing {
+  transform-origin: 62% 82%;
+  transition: transform 0.3s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+
+/* Flying flap — back wing (bigger arc, slightly leading) */
+.toucan-wing.flap-back {
+  animation: wing-flap-back 0.32s cubic-bezier(0.22, 0.9, 0.28, 1) infinite;
+}
+
+/* Flying flap — front wing (slightly lagging, shallower) */
+.toucan-wing.flap-front {
+  animation: wing-flap-front 0.32s cubic-bezier(0.22, 0.9, 0.28, 1) 0.06s
+    infinite;
+}
+
+@keyframes wing-flap-back {
+  0% {
+    transform: rotate(0deg) translateY(0%);
+  }
+  28% {
+    transform: rotate(-52deg) translateY(-7%) scaleY(0.94);
+  }
+  55% {
+    transform: rotate(-30deg) translateY(-4%) scaleY(0.97);
+  }
+  78% {
+    transform: rotate(18deg) translateY(3%);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0%);
+  }
+}
+
+@keyframes wing-flap-front {
+  0% {
+    transform: rotate(0deg) translateY(0%);
+  }
+  28% {
+    transform: rotate(-38deg) translateY(-5%) scaleY(0.96);
+  }
+  55% {
+    transform: rotate(-22deg) translateY(-3%);
+  }
+  78% {
+    transform: rotate(12deg) translateY(2%);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0%);
+  }
+}
+
+/* ── Happy squint eye when flying ─────────────────────────────────────────── */
+.happy-squint {
+  animation: squint-blink 2.2s ease-in-out infinite;
+}
+@keyframes squint-blink {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  93% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+}
+
+/* ── Speed lines ──────────────────────────────────────────────────────────── */
+.speed-lines .sl-1 {
+  animation: sl-pulse 0.22s ease-in-out infinite;
+}
+.speed-lines .sl-2 {
+  animation: sl-pulse 0.22s ease-in-out 0.05s infinite;
+}
+.speed-lines .sl-3 {
+  animation: sl-pulse 0.22s ease-in-out 0.1s infinite;
+}
+
+@keyframes sl-pulse {
+  0%,
+  100% {
+    transform: translateX(0) scaleX(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(-6px) scaleX(1.3);
+    opacity: 0.9;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GROUND SHADOW
+   Realistic: shrinks + fades with altitude
+   ═══════════════════════════════════════════════════════════════════════════ */
+.bird-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 70%;
+  height: 16px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition:
+    transform 0.08s linear,
+    opacity 0.08s linear;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRAIL PARTICLES
+   Coins, rupee symbols, and sparkles emitted during flight
+   ═══════════════════════════════════════════════════════════════════════════ */
+.trail-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: calc(14px * var(--size, 1));
+  line-height: 1;
+  user-select: none;
+  animation: particle-float 0.8s cubic-bezier(0.22, 0.8, 0.44, 1) forwards;
+  will-change: transform, opacity;
+  z-index: 10000;
+}
+
+.tp-sparkle {
+  color: var(--accent-bright, #a898ff);
+  font-size: calc(12px * var(--size, 1));
+  text-shadow: 0 0 6px rgba(168, 152, 255, 0.7);
+}
+
+.tp-coin {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.tp-rupee {
+  color: var(--accent-bright, #a898ff);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(168, 152, 255, 0.6);
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(calc(0.5 * var(--size, 1)));
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate(var(--vx, 0px), var(--vy, -40px))
+      rotate(var(--rot, 180deg)) scale(calc(1 * var(--size, 1)));
+  }
+  100% {
+    transform: translate(
+        calc(var(--vx, 0px) * 1.3),
+        calc(var(--vy, -40px) + 30px)
+      )
+      rotate(calc(var(--rot, 180deg) * 1.5)) scale(calc(0.2 * var(--size, 1)));
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HINT BUBBLE
+   Floats above the bird before first click
+   ═══════════════════════════════════════════════════════════════════════════ */
+.bird-hint-bubble {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--glass-bg, rgba(10, 10, 16, 0.85));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary, #eeedf8);
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  animation:
+    hint-float 2s ease-in-out infinite,
+    hint-appear 0.4s ease forwards;
+}
+
+/* Tail pointer */
+.bird-hint-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+}
+
+@keyframes hint-appear {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes hint-float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANTICIPATE CHARGE RING
+   Glowing ring that pulses when bird prepares to launch
+   ═══════════════════════════════════════════════════════════════════════════ */
+.bird-charge-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110%;
+  height: 110%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--accent-bright, #a898ff);
+  box-shadow:
+    0 0 16px rgba(168, 152, 255, 0.5),
+    inset 0 0 16px rgba(168, 152, 255, 0.2);
+  pointer-events: none;
+  animation: charge-ring-pulse 0.3s ease-out forwards;
+}
+
+@keyframes charge-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING DUST PUFF
+   Emoji puffs that burst outward on touchdown
+   ═══════════════════════════════════════════════════════════════════════════ */
+.bird-land-puff {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  gap: 8px;
+}
+
+.bird-land-puff .puff-l {
+  display: inline-block;
+  font-size: 18px;
+  animation: puff-left 0.6s cubic-bezier(0.22, 0.8, 0.44, 1) forwards;
+}
+
+.bird-land-puff .puff-r {
+  display: inline-block;
+  font-size: 18px;
+  animation: puff-right 0.6s cubic-bezier(0.22, 0.8, 0.44, 1) forwards;
+}
+
+@keyframes puff-left {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-22px, -14px) scale(1.2) rotate(-20deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-34px, -8px) scale(0.6) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes puff-right {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(22px, -14px) scale(1.2) rotate(20deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(34px, -8px) scale(0.6) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME ADJUSTMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] .budgi-bird--flying {
+  animation: bird-fly-glow-light 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bird-fly-glow-light {
+  from {
+    filter: drop-shadow(0 0 10px rgba(107, 92, 231, 0.3))
+      drop-shadow(0 6px 16px rgba(0, 0, 0, 0.18));
+  }
+  to {
+    filter: drop-shadow(0 0 18px rgba(107, 92, 231, 0.45))
+      drop-shadow(0 8px 24px rgba(0, 0, 0, 0.22));
+  }
+}
+
+[data-theme="light"] .bird-shadow {
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.28) 0%, transparent 72%);
+}
+
+[data-theme="light"] .tp-sparkle {
+  color: var(--accent, #6b5ce7);
+  text-shadow: 0 0 6px rgba(107, 92, 231, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY: reduce motion
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .budgi-bird--idle,
+  .budgi-bird--hovered,
+  .toucan-wing.flap-back,
+  .toucan-wing.flap-front,
+  .speed-lines .sl-1,
+  .speed-lines .sl-2,
+  .speed-lines .sl-3,
+  .happy-squint,
+  .bird-hint-bubble {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE SIZING
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .budgi-bird {
+    width: clamp(100px, 24vmin, 160px);
+    height: clamp(90px, 22vmin, 145px);
+    top: 38%;
+  }
+  .bird-hint-bubble {
+    font-size: 11px;
+    padding: 5px 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .budgi-bird {
+    width: clamp(88px, 26vmin, 130px);
+    height: clamp(80px, 24vmin, 118px);
+    top: 36%;
+  }
+}

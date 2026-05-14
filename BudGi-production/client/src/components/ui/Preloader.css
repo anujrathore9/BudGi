@@ -1,0 +1,127 @@
+.pure-glass-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent; /* Changed from #000 to prevent blank screen */
+  pointer-events: none; /* Allow interaction with page behind during reveal */
+}
+
+.rylo-curtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #050508;
+  z-index: 1;
+}
+
+.rylo-curtain-top {
+  top: 0;
+}
+
+.rylo-curtain-bottom {
+  bottom: 0;
+}
+
+[data-theme="light"] .rylo-curtain {
+  background: #fdfdff;
+}
+
+.rylo-content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row; /* Horizontal to match navbar */
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+/* --- RYLO CIRCULAR LOGO --- */
+.rylo-logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(124, 106, 245, 0.2);
+}
+
+[data-theme="light"] .rylo-logo-circle {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rylo-logo-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* --- BOLD BRAND TYPOGRAPHY --- */
+.rylo-brand-text {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 12vw, 140px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: #fff;
+  margin: 0;
+  text-transform: none;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+}
+
+[data-theme="light"] .rylo-brand-text {
+  background: linear-gradient(180deg, #050508 0%, #333 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- MINIMAL PROGRESS --- */
+.rylo-progress-container {
+  width: 200px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-top: 48px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+[data-theme="light"] .rylo-progress-container {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.rylo-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* --- AMBIENT ACCENTS --- */
+.rylo-ambient-light {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(124, 106, 245, 0.15) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 1;
+}

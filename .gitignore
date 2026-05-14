@@ -1,0 +1,34 @@
+# Android / Gradle
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+
+# Node dependencies
+BudGi-production/node_modules/
+BudGi-production/client/node_modules/
+BudGi-production/server/node_modules/
+
+# Vite build output
+BudGi-production/client/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment
+*.env
+BudGi-production/server/.env
+BudGi-production/client/.env
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db

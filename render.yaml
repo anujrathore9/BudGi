@@ -1,0 +1,10 @@
+services:
+  - type: web_service
+    name: BudGi Backend
+    env: node
+    plan: starter
+    branch: main
+    buildCommand: cd BudGi-production/server && npm install
+    startCommand: cd BudGi-production/server && npm start
+    healthCheckPath: /health
+    autoDeploy: true
